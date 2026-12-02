@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { AppHeader } from "@/components/AppHeader";
-import { HoodSwitcher } from "@/components/HoodSwitcher";
+import { HoodPicker } from "@/components/HoodPicker";
 import { PostCard } from "@/components/PostCard";
 import { StoriesRow } from "@/components/StoriesRow";
 import { getBusinesses, getLatestPosts, getNeighbourhoods } from "@/lib/data";
@@ -20,7 +20,7 @@ export default async function HomePage() {
   return (
     <>
       <AppHeader>
-        <HoodSwitcher hoods={hoods} initial="lekki" />
+        <HoodPicker hoods={hoods} initial="lekki" />
       </AppHeader>
       <StoriesRow businesses={businesses.slice(0, 8)} />
       <div className="flex flex-col gap-2.5 py-2.5">

@@ -1,31 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BellIcon, SearchIcon } from "@/components/icons";
+import { CollapsingHeader } from "@/components/CollapsingHeader";
 
-/** Yellow sticky header that runs behind the status bar (see .app-header in globals.css). */
+/**
+ * Single-row frosted header: title, then an optional control such as the neighbourhood chip.
+ * Search and Notifications float above it (FloatingActions), so the right side is left clear.
+ */
 export function AppHeader({ title = "Lagos Local", children }: { title?: string; children?: ReactNode }) {
   return (
-    <header className="app-header flex flex-col gap-3 px-4 pb-3.5">
-      <div className="flex items-center gap-2">
-        <Link href="/" className="font-display flex-1 text-[26px] font-extrabold tracking-[-0.03em]">
+    <CollapsingHeader>
+      <div className="flex min-h-11 items-center gap-2.5 pr-[100px]">
+        <Link href="/" className="font-display text-xl font-extrabold tracking-[-0.03em]">
           {title}
         </Link>
-        <Link
-          href="/explore"
-          aria-label="Search"
-          className="flex size-11 items-center justify-center rounded-full bg-black/8"
-        >
-          <SearchIcon width={20} height={20} strokeWidth={2.2} />
-        </Link>
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative flex size-11 items-center justify-center rounded-full bg-black/8"
-        >
-          <BellIcon width={20} height={20} strokeWidth={2.2} />
-        </button>
+        {children}
       </div>
-      {children}
-    </header>
+    </CollapsingHeader>
   );
 }
