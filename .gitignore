@@ -19,3 +19,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .supabase/
+.pnp
+.pnp.*
+/coverage
+*.pem
+.pnpm-debug.log*
+.env*
+!.env.example

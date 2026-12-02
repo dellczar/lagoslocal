@@ -1,0 +1,37 @@
+{
+  "_note": "Sample data. Single source for supabase/seed.sql (npm run seed:sql) and the app's offline fallback when Supabase keys are not set. WhatsApp numbers are placeholders, not real businesses.",
+  "neighbourhoods": [
+    { "slug": "lekki", "name": "Lekki" },
+    { "slug": "vi", "name": "VI" },
+    { "slug": "ikoyi", "name": "Ikoyi" },
+    { "slug": "yaba", "name": "Yaba" },
+    { "slug": "surulere", "name": "Surulere" },
+    { "slug": "ikeja", "name": "Ikeja" },
+    { "slug": "ajah", "name": "Ajah" },
+    { "slug": "festac", "name": "Festac" }
+  ],
+  "businesses": [
+    { "slug": "mama-suya-spot", "name": "Mama Suya Spot", "category": "Food", "hood": "surulere", "price_level": 1, "verified": true, "whatsapp": "+2348000000001" },
+    { "slug": "adire-house", "name": "Adire House", "category": "Fashion", "hood": "yaba", "price_level": 2, "verified": true, "whatsapp": "+2348000000002" },
+    { "slug": "kinks-and-co", "name": "Kinks & Co", "category": "Beauty", "hood": "ajah", "price_level": 2, "verified": false, "whatsapp": "+2348000000003" },
+    { "slug": "bukka-republic", "name": "Bukka Republic", "category": "Food", "hood": "lekki", "price_level": 1, "verified": true, "whatsapp": "+2348000000004" },
+    { "slug": "tee-cakes", "name": "Tee Cakes", "category": "Bakery", "hood": "ikeja", "price_level": 1, "verified": false, "whatsapp": "+2348000000005" },
+    { "slug": "fixit-phones", "name": "FixIt Phones", "category": "Repairs", "hood": "yaba", "price_level": 1, "verified": true, "whatsapp": "+2348000000006" },
+    { "slug": "island-brew", "name": "Island Brew", "category": "Cafe", "hood": "ikoyi", "price_level": 3, "verified": true, "whatsapp": "+2348000000007" },
+    { "slug": "eko-fresh-mart", "name": "Eko Fresh Mart", "category": "Groceries", "hood": "vi", "price_level": 2, "verified": false, "whatsapp": "+2348000000008" },
+    { "slug": "festac-fades", "name": "Festac Fades", "category": "Barber", "hood": "festac", "price_level": 1, "verified": false, "whatsapp": "+2348000000009" },
+    { "slug": "lekki-fit-hub", "name": "Lekki Fit Hub", "category": "Fitness", "hood": "lekki", "price_level": 2, "verified": true, "whatsapp": "+2348000000010" }
+  ],
+  "posts": [
+    { "business": "mama-suya-spot", "type": "update", "hours_ago": 2, "tags": ["suya", "late-night"], "caption": "Fresh ram suya just came off the grill. Extra yaji on request. Pull up!" },
+    { "business": "kinks-and-co", "type": "deal", "hours_ago": 3, "expires_in_hours": 10, "tags": ["braids"], "caption": "20% off braids today only. Book before 9pm." },
+    { "business": "adire-house", "type": "new_item", "hours_ago": 5, "tags": ["adire", "made-in-lagos"], "caption": "New indigo adire shirts in every size. Hand-dyed in our Yaba workshop." },
+    { "business": "bukka-republic", "type": "update", "hours_ago": 6, "tags": ["amala"], "caption": "Amala, ewedu and gbegiri ready from 11am. Come early before the assorted finishes." },
+    { "business": "tee-cakes", "type": "new_item", "hours_ago": 9, "tags": ["puff-puff", "breakfast"], "caption": "Puff-puff by the dozen from 7am. Pre-order on WhatsApp for parties." },
+    { "business": "fixit-phones", "type": "deal", "hours_ago": 12, "expires_in_hours": 48, "tags": ["screen-repair"], "caption": "Screen replacement in 10 minutes. Free screen protector this week." },
+    { "business": "island-brew", "type": "event", "hours_ago": 20, "tags": ["live-music"], "caption": "Acoustic night this Friday from 7pm. Small plates and cold brew on the house for the first 20 guests." },
+    { "business": "eko-fresh-mart", "type": "update", "hours_ago": 26, "tags": ["groceries", "delivery"], "caption": "Fresh tomatoes, peppers and plantain in today. Same-day delivery across VI and Ikoyi." },
+    { "business": "festac-fades", "type": "update", "hours_ago": 30, "tags": ["barber"], "caption": "Walk-ins welcome till 8pm. Kids' cuts half price on Saturdays." },
+    { "business": "lekki-fit-hub", "type": "event", "hours_ago": 40, "tags": ["fitness", "community"], "caption": "Free beach bootcamp Saturday 7am at Elegushi. Bring water and a towel." }
+  ]
+}
