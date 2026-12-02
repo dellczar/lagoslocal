@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lagos Local — Mobile home feed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111}
+a{color:#111;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+.ib{display:flex;align-items:center;gap:5px;min-height:44px;padding:0 8px;border:0;background:none;font-size:13px;font-weight:600;color:#2B2B2B}
+.ib svg{width:20px;height:20px}
+.ph{display:flex;align-items:flex-end;padding:10px;box-sizing:border-box;color:#fff;font-size:11px;font-weight:600}
+</style>
+</helmet>
+<div style="width: 390px; height: 1560px; background: #F4F3EF; display: flex; flex-direction: column">
+
+<header style="background: #F6C90E; padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="flex: 1; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 26px; letter-spacing: -0.03em">Lagos Local</span>
+<button aria-label="Search" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<button aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; position: relative"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #D9381E"></span></button>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{hoods}}" as="h" hint-placeholder-count="5">
+<a href="#" style="flex: 0 0 auto; min-height: 36px; display: flex; align-items: center; padding: 0 14px; border-radius: 999px; background: {{h.bg}}; color: {{h.fg}}; font-size: 13px; font-weight: 700">{{h.name}}</a>
+</sc-for>
+</div>
+</header>
+
+<section aria-label="Stories" style="background: #fff; padding: 14px 0 12px; border-bottom: 1px solid #E4E2DC">
+<div style="display: flex; gap: 12px; overflow-x: auto; padding: 0 16px">
+<a href="#" style="flex: 0 0 66px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #111">
+<span style="width: 62px; height: 62px; border-radius: 50%; border: 2px dashed #9A9890; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-size: 11px; font-weight: 600">Your post</span>
+</a>
+<sc-for list="{{stories}}" as="s" hint-placeholder-count="4">
+<a href="#" style="flex: 0 0 66px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #111">
+<span style="width: 62px; height: 62px; border-radius: 50%; padding: 2px; box-sizing: border-box; border: 3px solid {{s.ring}}; display: flex">
+<span style="flex: 1; border-radius: 50%; background: {{s.bg}}; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; font-family: 'Bricolage Grotesque'">{{s.ini}}</span>
+</span>
+<span style="font-size: 11px; font-weight: 600; white-space: nowrap">{{s.name}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 10px 0">
+
+<article style="background: #fff">
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px">
+<span style="width: 42px; height: 42px; border-radius: 50%; background: #B4471B; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: 'Bricolage Grotesque'; font-size: 15px">MS</span>
+<div style="flex: 1; min-width: 0">
+<a href="BizProfile.dc.html" style="display: block; font-weight: 700; font-size: 15px">Mama Suya Spot</a>
+<div style="font-size: 12px; color: #5C5A54">Surulere · 1.2 km · 2h</div>
+</div>
+<button style="min-height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: #111; color: #fff; font-weight: 700; font-size: 13px">Follow</button>
+</div>
+<div style="position: relative">
+<div class="ph" style="height: 340px; background: #7A3A1E">Photo · ram suya platter</div>
+<span style="position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 700"><span style="width: 8px; height: 8px; border-radius: 50%; background: #1F9E55"></span>Open till 1am</span>
+</div>
+<p style="margin: 10px 14px 4px; font-size: 14px; line-height: 1.45"><b>Mama Suya Spot</b> Fresh ram suya just came off the grill. Extra yaji on request. Pull up!</p>
+<div style="display: flex; align-items: center; padding: 0 6px 4px">
+<button class="ib"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z"></path></svg>248</button>
+<button class="ib"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"></path></svg>36</button>
+<button aria-label="Save" class="ib"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></button>
+<a href="#" style="margin-left: auto; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: #1F9E55; color: #fff; font-weight: 700; font-size: 13px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path></svg>Order on WhatsApp</a>
+</div>
+</article>
+
+<section aria-label="Reels" style="background: #111; padding: 14px 0">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 14px 10px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque'; font-size: 19px; color: #F6C90E">Reels from Lekki</h2>
+<a href="Reels.dc.html" style="color: #fff; font-size: 13px; font-weight: 600">See all</a>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding: 0 14px">
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="3">
+<a href="#" style="flex: 0 0 132px; height: 230px; border-radius: 12px; background: {{r.bg}}; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; box-sizing: border-box; color: #fff">
+<span style="position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(0,0,0,.6)">{{r.t}}</span>
+<span style="font-size: 13px; font-weight: 700; line-height: 1.25">{{r.title}}</span>
+<span style="font-size: 11px; opacity: .85">{{r.biz}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<article style="background: #fff; margin: 0 12px; border-radius: 16px; border: 2px solid #111; padding: 14px; display: flex; gap: 12px; align-items: center">
+<div style="flex: 1">
+<div style="display: inline-block; padding: 3px 8px; border-radius: 4px; background: #F6C90E; font-size: 11px; font-weight: 800; letter-spacing: .04em">ENDS TONIGHT</div>
+<div style="margin-top: 6px; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 18px; line-height: 1.2">20% off braids at Kinks &amp; Co</div>
+<div style="margin-top: 2px; font-size: 12px; color: #5C5A54">Ajah · Book before 9pm</div>
+</div>
+<a href="#" style="min-height: 44px; display: flex; align-items: center; padding: 0 16px; border-radius: 999px; background: #111; color: #fff; font-weight: 700; font-size: 13px">Claim</a>
+</article>
+
+<article style="background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 36px; height: 36px; border-radius: 50%; background: #6B4FA0; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">TA</span>
+<div style="flex: 1; font-size: 13px"><b>Tolu A.</b> reviewed <b>Bukka Republic</b><div style="color: #5C5A54; font-size: 12px">Lekki Food Scout · 5h</div></div>
+<span role="img" aria-label="5 out of 5 stars" style="color: #111; font-size: 14px; letter-spacing: 1px">★★★★★</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Best amala I've had on the Island. Ewedu fresh, gbegiri on point. Go before 1pm or the assorted finishes.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+<div class="ph" style="height: 104px; background: #5B6B2E; border-radius: 8px">Photo</div>
+<div class="ph" style="height: 104px; background: #8A5A1F; border-radius: 8px">Photo</div>
+<div class="ph" style="height: 104px; background: #3F4F5E; border-radius: 8px">Photo</div>
+</div>
+</article>
+</div>
+
+<nav aria-label="Main" style="background: #fff; border-top: 1px solid #E4E2DC; display: flex; justify-content: space-around; align-items: center; padding: 6px 4px 24px">
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; min-height: 44px; justify-content: center; font-size: 11px; font-weight: 800"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#111" stroke="#111" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"></path></svg>Home</a>
+<a href="Reels.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; min-height: 44px; justify-content: center; color: #5C5A54; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></svg>Reels</a>
+<a href="PostPick.dc.html" aria-label="Post" style="width: 54px; height: 54px; border-radius: 18px; background: #F6C90E; border: 2px solid #111; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+<a href="Play.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; min-height: 44px; justify-content: center; color: #5C5A54; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>Play</a>
+<a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; min-height: 44px; justify-content: center; color: #5C5A54; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+hoods: [
+{ name: 'Lekki', bg: '#111', fg: '#F6C90E' },
+{ name: 'Yaba', bg: 'rgba(0,0,0,.08)', fg: '#111' },
+{ name: 'Surulere', bg: 'rgba(0,0,0,.08)', fg: '#111' },
+{ name: 'Ikeja', bg: 'rgba(0,0,0,.08)', fg: '#111' },
+{ name: 'VI', bg: 'rgba(0,0,0,.08)', fg: '#111' }
+],
+stories: [
+{ ini: 'MS', name: 'Mama Suya', ring: '#F6C90E', bg: '#B4471B' },
+{ ini: 'AH', name: 'Adire House', ring: '#F6C90E', bg: '#2F5D8A' },
+{ ini: 'KC', name: 'Kinks & Co', ring: '#F6C90E', bg: '#8A3B6B' },
+{ ini: 'BR', name: 'Bukka Rep.', ring: '#D6D4CE', bg: '#5B6B2E' }
+],
+reels: [
+{ title: 'Inside the Yaba tailor shop', biz: 'Adire House', t: '1:12', bg: '#2E3A4E' },
+{ title: 'Making 300 puff-puff by 7am', biz: 'Tee Cakes', t: '0:45', bg: '#6A4220' },
+{ title: 'Phone screen fix in 10 min', biz: 'FixIt Phones', t: '0:58', bg: '#3F4F5E' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

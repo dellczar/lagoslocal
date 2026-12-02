@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Onboarding — pick your Lagos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111}
+a{color:#111;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #fff; display: flex; flex-direction: column">
+<div aria-hidden="true" style="display: flex; gap: 6px; padding: 20px 20px 0"><span style="flex: 1; height: 4px; border-radius: 2px; background: #111"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #111"></span></div>
+
+<div style="padding: 20px 20px 12px">
+<div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em">Where do you hang out?</div>
+<div style="margin-top: 6px; font-size: 14px; color: #4A4843">Pick at least one. Your feed fills with what's happening there.</div>
+</div>
+<div style="padding: 4px 20px 0; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{hoods}}" as="h" hint-placeholder-count="10">
+<button onClick="{{h.toggle}}" aria-pressed="{{h.pressed}}" style="min-height: 42px; padding: 0 16px; border-radius: 999px; border: 2px solid {{h.bd}}; background: {{h.bg}}; color: #111; font-weight: 700; font-size: 14px">{{h.label}}</button>
+</sc-for>
+</div>
+
+<div style="padding: 24px 20px 8px; display: flex; justify-content: space-between; align-items: baseline">
+<div style="font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 20px">Popular near you</div>
+<span style="font-size: 13px; color: #5C5A54">{{followCount}} following</span>
+</div>
+<div style="padding: 0 20px; display: flex; flex-direction: column">
+<sc-for list="{{biz}}" as="b" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 62px; border-top: 1px solid #EEECE6">
+<span style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: {{b.c}}; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">{{b.ini}}</span>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px">{{b.name}}</div><div style="font-size: 12px; color: #5C5A54">{{b.meta}}</div></div>
+<button onClick="{{b.toggle}}" aria-pressed="{{b.pressed}}" style="min-height: 38px; min-width: 92px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #111; background: {{b.bg}}; color: {{b.fg}}; font-weight: 800; font-size: 13px">{{b.label}}</button>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top: auto; padding: 12px 20px 28px; border-top: 1px solid #EEECE6">
+<a href="Mobile.dc.html" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #111; color: #F6C90E; font-weight: 800; font-size: 16px">Show my feed</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const hs = s.hoods || { Surulere: true, Yaba: true };
+const fs = s.follow || { ms: true };
+const hoodNames = ['Lekki', 'VI', 'Ikoyi', 'Yaba', 'Surulere', 'Ikeja', 'Ajah', 'Festac', 'Gbagada', 'Magodo'];
+const biz = [
+{ id: 'ms', ini: 'MS', name: 'Mama Suya Spot', meta: 'Suya · Surulere', c: '#B4471B' },
+{ id: 'ah', ini: 'AH', name: 'Adire House Tailoring', meta: 'Fashion · Yaba', c: '#2F5D8A' },
+{ id: 'tc', ini: 'TC', name: 'Tee Cakes', meta: 'Bakery · Yaba', c: '#9A5A2A' },
+{ id: 'fx', ini: 'FX', name: 'FixIt Phones', meta: 'Repairs · Surulere', c: '#3F4F5E' }
+];
+return {
+hoods: hoodNames.map((n) => ({ label: n, pressed: hs[n] ? 'true' : 'false', bd: hs[n] ? '#111' : '#E4E2DC', bg: hs[n] ? '#F6C90E' : '#fff', toggle: () => this.setState({ hoods: { ...hs, [n]: !hs[n] } }) })),
+biz: biz.map((b) => ({ ...b, pressed: fs[b.id] ? 'true' : 'false', label: fs[b.id] ? 'Following' : 'Follow', bg: fs[b.id] ? '#fff' : '#111', fg: fs[b.id] ? '#111' : '#fff', toggle: () => this.setState({ follow: { ...fs, [b.id]: !fs[b.id] } }) })),
+followCount: Object.values(fs).filter(Boolean).length
+};
+}
+}
+</script>
+</body>
+</html>
