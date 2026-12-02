@@ -11,37 +11,63 @@ insert into public.neighbourhoods (name, slug, sort_order) values
   ('Festac', 'festac', 7)
 on conflict (slug) do nothing;
 
-insert into public.businesses (slug, name, category, neighbourhood_id, price_level, verified, whatsapp_number)
-select v.slug, v.name, v.category, n.id, v.price_level, v.verified, v.whatsapp from (values
-  ('mama-suya-spot', 'Mama Suya Spot', 'Food', 'surulere', 1, true, '+2348000000001'),
-  ('adire-house', 'Adire House', 'Fashion', 'yaba', 2, true, '+2348000000002'),
-  ('kinks-and-co', 'Kinks & Co', 'Beauty', 'ajah', 2, false, '+2348000000003'),
-  ('bukka-republic', 'Bukka Republic', 'Food', 'lekki', 1, true, '+2348000000004'),
-  ('tee-cakes', 'Tee Cakes', 'Bakery', 'ikeja', 1, false, '+2348000000005'),
-  ('fixit-phones', 'FixIt Phones', 'Repairs', 'yaba', 1, true, '+2348000000006'),
-  ('island-brew', 'Island Brew', 'Cafe', 'ikoyi', 3, true, '+2348000000007'),
-  ('eko-fresh-mart', 'Eko Fresh Mart', 'Groceries', 'vi', 2, false, '+2348000000008'),
-  ('festac-fades', 'Festac Fades', 'Barber', 'festac', 1, false, '+2348000000009'),
-  ('lekki-fit-hub', 'Lekki Fit Hub', 'Fitness', 'lekki', 2, true, '+2348000000010')
-) as v(slug, name, category, hood, price_level, verified, whatsapp)
+insert into public.businesses (slug, name, category, neighbourhood_id, price_level, verified, whatsapp_number, rating_avg, rating_count, hours, cover_video_url)
+select v.slug, v.name, v.category, n.id, v.price_level, v.verified, v.whatsapp, v.rating, v.rating_count, v.hours::jsonb, v.video from (values
+  ('mama-suya-spot', 'Mama Suya Spot', 'Restaurant', 'surulere', 1, true, '+2348000000001', 4.8, 312, '{"open":"16:00","close":"01:00"}', 'https://videos.pexels.com/video-files/34774892/14742599_540_960_24fps.mp4'),
+  ('bukka-republic', 'Bukka Republic', 'Restaurant', 'lekki', 1, true, '+2348000000004', 4.7, 248, '{"open":"11:00","close":"21:00"}', 'https://videos.pexels.com/video-files/20112461/20112461-sd_540_960_30fps.mp4'),
+  ('ofada-kitchen', 'Ofada Kitchen', 'Restaurant', 'yaba', 1, true, '+2348000000011', 4.6, 187, '{"open":"10:00","close":"22:00"}', 'https://videos.pexels.com/video-files/20112461/20112461-sd_540_960_30fps.mp4'),
+  ('pepper-and-palm', 'Pepper & Palm', 'Restaurant', 'vi', 3, true, '+2348000000012', 4.6, 156, '{"open":"12:00","close":"23:00"}', 'https://videos.pexels.com/video-files/29532479/12712685_540_960_30fps.mp4'),
+  ('jollof-junction', 'Jollof Junction', 'Restaurant', 'ikeja', 2, false, '+2348000000013', 4.5, 203, '{"open":"11:00","close":"22:00"}', 'https://videos.pexels.com/video-files/20112461/20112461-sd_540_960_30fps.mp4'),
+  ('lekki-grill-house', 'Lekki Grill House', 'Restaurant', 'lekki', 2, false, '+2348000000014', 4.3, 98, '{"open":"13:00","close":"00:00"}', 'https://videos.pexels.com/video-files/3920746/3920746-sd_540_960_30fps.mp4'),
+  ('rooftop-nine', 'Rooftop Nine', 'Nightlife', 'vi', 3, true, '+2348000000015', 4.6, 174, '{"open":"17:00","close":"03:00"}', 'https://videos.pexels.com/video-files/19314580/19314580-sd_540_960_30fps.mp4'),
+  ('afrobeat-lounge', 'Afrobeat Lounge', 'Nightlife', 'ikeja', 2, true, '+2348000000016', 4.5, 221, '{"open":"20:00","close":"04:00"}', 'https://videos.pexels.com/video-files/31960896/13618436_540_960_60fps.mp4'),
+  ('ikoyi-jazz-room', 'Ikoyi Jazz Room', 'Nightlife', 'ikoyi', 3, false, '+2348000000017', 4.7, 89, '{"open":"19:00","close":"02:00"}', 'https://videos.pexels.com/video-files/35555600/15064898_540_960_60fps.mp4'),
+  ('lekki-night-market', 'Lekki Night Market', 'Nightlife', 'lekki', 1, false, '+2348000000018', 4.4, 132, '{"open":"18:00","close":"02:00"}', 'https://videos.pexels.com/video-files/41121931/17608189_540_960_30fps.mp4'),
+  ('adire-house', 'Adire House', 'Fashion', 'yaba', 2, true, '+2348000000002', 4.8, 64, '{"open":"09:00","close":"19:00"}', null),
+  ('kinks-and-co', 'Kinks & Co', 'Beauty', 'ajah', 2, false, '+2348000000003', 4.5, 77, '{"open":"08:00","close":"21:00"}', 'https://videos.pexels.com/video-files/7505763/7505763-sd_540_960_30fps.mp4'),
+  ('tee-cakes', 'Tee Cakes', 'Bakery', 'ikeja', 1, false, '+2348000000005', 4.6, 58, '{"open":"07:00","close":"18:00"}', null),
+  ('fixit-phones', 'FixIt Phones', 'Repairs', 'yaba', 1, true, '+2348000000006', 4.4, 112, '{"open":"09:00","close":"20:00"}', null),
+  ('island-brew', 'Island Brew', 'Cafe', 'ikoyi', 3, true, '+2348000000007', 4.5, 140, '{"open":"07:00","close":"22:00"}', 'https://videos.pexels.com/video-files/12496790/12496790-sd_540_960_24fps.mp4'),
+  ('eko-fresh-mart', 'Eko Fresh Mart', 'Groceries', 'vi', 2, false, '+2348000000008', 4.2, 45, '{"open":"08:00","close":"21:00"}', null),
+  ('festac-fades', 'Festac Fades', 'Barber', 'festac', 1, false, '+2348000000009', 4.6, 83, '{"open":"09:00","close":"20:00"}', null),
+  ('lekki-fit-hub', 'Lekki Fit Hub', 'Fitness', 'lekki', 2, true, '+2348000000010', 4.7, 52, '{"open":"05:30","close":"21:00"}', 'https://videos.pexels.com/video-files/5929364/5929364-sd_540_960_25fps.mp4')
+) as v(slug, name, category, hood, price_level, verified, whatsapp, rating, rating_count, hours, video)
 join public.neighbourhoods n on n.slug = v.hood
 on conflict (slug) do nothing;
 
-insert into public.posts (business_id, type, caption, tags, neighbourhood_id, created_at, expires_at)
+insert into public.posts (business_id, type, caption, tags, neighbourhood_id, created_at, expires_at, starts_at)
 select b.id, v.type, v.caption, v.tags, b.neighbourhood_id,
   now() - make_interval(hours => v.hours_ago),
-  case when v.expires_in_hours is null then null else now() + make_interval(hours => v.expires_in_hours) end
+  case when v.expires_in_hours is null then null else now() + make_interval(hours => v.expires_in_hours) end,
+  case when v.starts_in_days is null then null
+    else ((now() at time zone 'Africa/Lagos')::date + v.starts_in_days + v.starts_time::time) at time zone 'Africa/Lagos' end
 from (values
-  ('mama-suya-spot', 'update', 'Fresh ram suya just came off the grill. Extra yaji on request. Pull up!', array['suya', 'late-night']::text[], 2, null::int),
-  ('kinks-and-co', 'deal', '20% off braids today only. Book before 9pm.', array['braids']::text[], 3, 10),
-  ('adire-house', 'new_item', 'New indigo adire shirts in every size. Hand-dyed in our Yaba workshop.', array['adire', 'made-in-lagos']::text[], 5, null::int),
-  ('bukka-republic', 'update', 'Amala, ewedu and gbegiri ready from 11am. Come early before the assorted finishes.', array['amala']::text[], 6, null::int),
-  ('tee-cakes', 'new_item', 'Puff-puff by the dozen from 7am. Pre-order on WhatsApp for parties.', array['puff-puff', 'breakfast']::text[], 9, null::int),
-  ('fixit-phones', 'deal', 'Screen replacement in 10 minutes. Free screen protector this week.', array['screen-repair']::text[], 12, 48),
-  ('island-brew', 'event', 'Acoustic night this Friday from 7pm. Small plates and cold brew on the house for the first 20 guests.', array['live-music']::text[], 20, null::int),
-  ('eko-fresh-mart', 'update', 'Fresh tomatoes, peppers and plantain in today. Same-day delivery across VI and Ikoyi.', array['groceries', 'delivery']::text[], 26, null::int),
-  ('festac-fades', 'update', 'Walk-ins welcome till 8pm. Kids'' cuts half price on Saturdays.', array['barber']::text[], 30, null::int),
-  ('lekki-fit-hub', 'event', 'Free beach bootcamp Saturday 7am at Elegushi. Bring water and a towel.', array['fitness', 'community']::text[], 40, null::int)
-) as v(business, type, caption, tags, hours_ago, expires_in_hours)
+  ('rooftop-nine', 'reel', 'Weekend on the roof. Sunset to sunrise with Afro-house on the decks.', array['nightlife', 'rooftop']::text[], 1, null::int, null::int, null),
+  ('mama-suya-spot', 'reel', 'How we spice 50kg of ram suya before the night rush.', array['suya', 'late-night']::text[], 2, null::int, null::int, null),
+  ('ikoyi-jazz-room', 'reel', 'Live highlife and jazz trio every Thursday. Here''s a taste.', array['live-music', 'jazz']::text[], 4, null::int, null::int, null),
+  ('mama-suya-spot', 'update', 'Fresh ram suya just came off the grill. Extra yaji on request. Pull up!', array['suya', 'late-night']::text[], 2, null::int, null::int, null),
+  ('kinks-and-co', 'deal', '20% off braids today only. Book before 9pm.', array['braids']::text[], 3, 10, null::int, null),
+  ('pepper-and-palm', 'new_item', 'New on the menu: grilled croaker with plantain and pepper sauce.', array['new-menu', 'seafood']::text[], 4, null::int, null::int, null),
+  ('adire-house', 'new_item', 'New indigo adire shirts in every size. Hand-dyed in our Yaba workshop.', array['adire', 'made-in-lagos']::text[], 5, null::int, null::int, null),
+  ('bukka-republic', 'update', 'Amala, ewedu and gbegiri ready from 11am. Come early before the assorted finishes.', array['amala']::text[], 6, null::int, null::int, null),
+  ('lekki-night-market', 'update', 'Forty food stalls, live DJ and fairy lights. Open every night from 6pm.', array['street-food', 'night-market']::text[], 7, null::int, null::int, null),
+  ('tee-cakes', 'new_item', 'Puff-puff by the dozen from 7am. Pre-order on WhatsApp for parties.', array['puff-puff', 'breakfast']::text[], 9, null::int, null::int, null),
+  ('fixit-phones', 'deal', 'Screen replacement in 10 minutes. Free screen protector this week.', array['screen-repair']::text[], 12, 48, null::int, null),
+  ('jollof-junction', 'deal', 'Party jollof and chicken lunch pack, two for the price of one this week.', array['jollof', 'lunch']::text[], 14, 30, null::int, null),
+  ('eko-fresh-mart', 'update', 'Fresh tomatoes, peppers and plantain in today. Same-day delivery across VI and Ikoyi.', array['groceries', 'delivery']::text[], 26, null::int, null::int, null),
+  ('festac-fades', 'update', 'Walk-ins welcome till 8pm. Kids'' cuts half price on Saturdays.', array['barber']::text[], 30, null::int, null::int, null),
+  ('afrobeat-lounge', 'event', 'Afrobeats night: three DJs, live percussion, no cover before 11pm.', array['afrobeats', 'party']::text[], 20, null::int, 1, '22:00'),
+  ('island-brew', 'event', 'Acoustic night from 7pm. Cold brew on the house for the first 20 guests.', array['live-music']::text[], 20, null::int, 2, '19:00'),
+  ('lekki-fit-hub', 'event', 'Free beach bootcamp at Elegushi. Bring water and a towel.', array['fitness', 'community']::text[], 40, null::int, 3, '07:00'),
+  ('rooftop-nine', 'event', 'Sunset sessions: small chops, cocktails and Afro-house till late.', array['sunset', 'rooftop']::text[], 10, null::int, 4, '17:00'),
+  ('lekki-night-market', 'event', 'Suya and small chops festival: 15 grill masters, one night.', array['food-festival']::text[], 8, null::int, 5, '18:00')
+) as v(business, type, caption, tags, hours_ago, expires_in_hours, starts_in_days, starts_time)
 join public.businesses b on b.slug = v.business
 where not exists (select 1 from public.posts p where p.business_id = b.id and p.caption = v.caption);
+
+-- Each sample post shows its business's sample video
+insert into public.post_media (post_id, url, kind, width, height, position)
+select p.id, b.cover_video_url, 'video', 540, 960, 0
+from public.posts p join public.businesses b on b.id = p.business_id
+where b.cover_video_url is not null
+  and not exists (select 1 from public.post_media m where m.post_id = p.id);

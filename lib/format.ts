@@ -38,3 +38,49 @@ export function whatsappLink(number: string, text?: string): string {
   const digits = number.replace(/\D/g, "");
   return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
+
+// ---- Lagos time, events, opening hours -----------------------------------------
+
+const LAGOS_TZ = "Africa/Lagos";
+
+/** "Fri" / "6" / "Dec" / "7pm" for an event card, in Lagos time. */
+export function eventDate(iso: string) {
+  const d = new Date(iso);
+  const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { timeZone: LAGOS_TZ, ...o }).format(d);
+  const time = new Intl.DateTimeFormat("en-US", { timeZone: LAGOS_TZ, hour: "numeric", minute: "2-digit" })
+    .format(d)
+    .replace(":00", "")
+    .replace(" ", "")
+    .toLowerCase();
+  return { weekday: part({ weekday: "short" }), day: part({ day: "numeric" }), month: part({ month: "short" }), time };
+}
+
+/** "03:00" → "3am", "12:30" → "12:30pm" */
+export function clockLabel(hhmm: string): string {
+  const [h, m] = hhmm.split(":").map(Number) as [number, number];
+  const suffix = h < 12 ? "am" : "pm";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return m ? `${h12}:${String(m).padStart(2, "0")}${suffix}` : `${h12}${suffix}`;
+}
+
+/** Whether a business is open at `now`, in Lagos time. Handles closing after midnight. */
+export function isOpenAt(hours: { open: string; close: string } | null, now: number): boolean {
+  if (!hours) return false;
+  const [hh, mm] = new Intl.DateTimeFormat("en-GB", { timeZone: LAGOS_TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .format(new Date(now))
+    .split(":")
+    .map(Number) as [number, number];
+  const mins = (s: string) => {
+    const [h, m] = s.split(":").map(Number) as [number, number];
+    return h * 60 + m;
+  };
+  const t = hh * 60 + mm;
+  const open = mins(hours.open);
+  const close = mins(hours.close);
+  return close > open ? t >= open && t < close : t >= open || t < close;
+}
+
+/** 1–4 → "₦", "₦₦", ... */
+export function priceLabel(level: number | null): string {
+  return level ? "₦".repeat(level) : "";
+}

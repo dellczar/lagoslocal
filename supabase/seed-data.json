@@ -1,37 +1,521 @@
 {
-  "_note": "Sample data. Single source for supabase/seed.sql (npm run seed:sql) and the app's offline fallback when Supabase keys are not set. WhatsApp numbers are placeholders, not real businesses.",
+  "_note": "Sample data. Single source for supabase/seed.sql (npm run seed:sql) and the app's offline fallback when Supabase keys are not set. Businesses are invented and WhatsApp numbers are placeholders. rating/rating_count stand in for real reviews until Phase 2. Sample videos are free Pexels clips (pexels.com/license) linked from the Pexels CDN as placeholders until businesses upload their own.",
   "neighbourhoods": [
-    { "slug": "lekki", "name": "Lekki" },
-    { "slug": "vi", "name": "VI" },
-    { "slug": "ikoyi", "name": "Ikoyi" },
-    { "slug": "yaba", "name": "Yaba" },
-    { "slug": "surulere", "name": "Surulere" },
-    { "slug": "ikeja", "name": "Ikeja" },
-    { "slug": "ajah", "name": "Ajah" },
-    { "slug": "festac", "name": "Festac" }
+    {
+      "slug": "lekki",
+      "name": "Lekki"
+    },
+    {
+      "slug": "vi",
+      "name": "VI"
+    },
+    {
+      "slug": "ikoyi",
+      "name": "Ikoyi"
+    },
+    {
+      "slug": "yaba",
+      "name": "Yaba"
+    },
+    {
+      "slug": "surulere",
+      "name": "Surulere"
+    },
+    {
+      "slug": "ikeja",
+      "name": "Ikeja"
+    },
+    {
+      "slug": "ajah",
+      "name": "Ajah"
+    },
+    {
+      "slug": "festac",
+      "name": "Festac"
+    }
   ],
   "businesses": [
-    { "slug": "mama-suya-spot", "name": "Mama Suya Spot", "category": "Food", "hood": "surulere", "price_level": 1, "verified": true, "whatsapp": "+2348000000001" },
-    { "slug": "adire-house", "name": "Adire House", "category": "Fashion", "hood": "yaba", "price_level": 2, "verified": true, "whatsapp": "+2348000000002" },
-    { "slug": "kinks-and-co", "name": "Kinks & Co", "category": "Beauty", "hood": "ajah", "price_level": 2, "verified": false, "whatsapp": "+2348000000003" },
-    { "slug": "bukka-republic", "name": "Bukka Republic", "category": "Food", "hood": "lekki", "price_level": 1, "verified": true, "whatsapp": "+2348000000004" },
-    { "slug": "tee-cakes", "name": "Tee Cakes", "category": "Bakery", "hood": "ikeja", "price_level": 1, "verified": false, "whatsapp": "+2348000000005" },
-    { "slug": "fixit-phones", "name": "FixIt Phones", "category": "Repairs", "hood": "yaba", "price_level": 1, "verified": true, "whatsapp": "+2348000000006" },
-    { "slug": "island-brew", "name": "Island Brew", "category": "Cafe", "hood": "ikoyi", "price_level": 3, "verified": true, "whatsapp": "+2348000000007" },
-    { "slug": "eko-fresh-mart", "name": "Eko Fresh Mart", "category": "Groceries", "hood": "vi", "price_level": 2, "verified": false, "whatsapp": "+2348000000008" },
-    { "slug": "festac-fades", "name": "Festac Fades", "category": "Barber", "hood": "festac", "price_level": 1, "verified": false, "whatsapp": "+2348000000009" },
-    { "slug": "lekki-fit-hub", "name": "Lekki Fit Hub", "category": "Fitness", "hood": "lekki", "price_level": 2, "verified": true, "whatsapp": "+2348000000010" }
+    {
+      "slug": "mama-suya-spot",
+      "name": "Mama Suya Spot",
+      "category": "Restaurant",
+      "hood": "surulere",
+      "price_level": 1,
+      "verified": true,
+      "whatsapp": "+2348000000001",
+      "rating": 4.8,
+      "rating_count": 312,
+      "hours": {
+        "open": "16:00",
+        "close": "01:00"
+      },
+      "video": "https://videos.pexels.com/video-files/34774892/14742599_540_960_24fps.mp4"
+    },
+    {
+      "slug": "bukka-republic",
+      "name": "Bukka Republic",
+      "category": "Restaurant",
+      "hood": "lekki",
+      "price_level": 1,
+      "verified": true,
+      "whatsapp": "+2348000000004",
+      "rating": 4.7,
+      "rating_count": 248,
+      "hours": {
+        "open": "11:00",
+        "close": "21:00"
+      },
+      "video": "https://videos.pexels.com/video-files/20112461/20112461-sd_540_960_30fps.mp4"
+    },
+    {
+      "slug": "ofada-kitchen",
+      "name": "Ofada Kitchen",
+      "category": "Restaurant",
+      "hood": "yaba",
+      "price_level": 1,
+      "verified": true,
+      "whatsapp": "+2348000000011",
+      "rating": 4.6,
+      "rating_count": 187,
+      "hours": {
+        "open": "10:00",
+        "close": "22:00"
+      },
+      "video": "https://videos.pexels.com/video-files/20112461/20112461-sd_540_960_30fps.mp4"
+    },
+    {
+      "slug": "pepper-and-palm",
+      "name": "Pepper & Palm",
+      "category": "Restaurant",
+      "hood": "vi",
+      "price_level": 3,
+      "verified": true,
+      "whatsapp": "+2348000000012",
+      "rating": 4.6,
+      "rating_count": 156,
+      "hours": {
+        "open": "12:00",
+        "close": "23:00"
+      },
+      "video": "https://videos.pexels.com/video-files/29532479/12712685_540_960_30fps.mp4"
+    },
+    {
+      "slug": "jollof-junction",
+      "name": "Jollof Junction",
+      "category": "Restaurant",
+      "hood": "ikeja",
+      "price_level": 2,
+      "verified": false,
+      "whatsapp": "+2348000000013",
+      "rating": 4.5,
+      "rating_count": 203,
+      "hours": {
+        "open": "11:00",
+        "close": "22:00"
+      },
+      "video": "https://videos.pexels.com/video-files/20112461/20112461-sd_540_960_30fps.mp4"
+    },
+    {
+      "slug": "lekki-grill-house",
+      "name": "Lekki Grill House",
+      "category": "Restaurant",
+      "hood": "lekki",
+      "price_level": 2,
+      "verified": false,
+      "whatsapp": "+2348000000014",
+      "rating": 4.3,
+      "rating_count": 98,
+      "hours": {
+        "open": "13:00",
+        "close": "00:00"
+      },
+      "video": "https://videos.pexels.com/video-files/3920746/3920746-sd_540_960_30fps.mp4"
+    },
+    {
+      "slug": "rooftop-nine",
+      "name": "Rooftop Nine",
+      "category": "Nightlife",
+      "hood": "vi",
+      "price_level": 3,
+      "verified": true,
+      "whatsapp": "+2348000000015",
+      "rating": 4.6,
+      "rating_count": 174,
+      "hours": {
+        "open": "17:00",
+        "close": "03:00"
+      },
+      "video": "https://videos.pexels.com/video-files/19314580/19314580-sd_540_960_30fps.mp4"
+    },
+    {
+      "slug": "afrobeat-lounge",
+      "name": "Afrobeat Lounge",
+      "category": "Nightlife",
+      "hood": "ikeja",
+      "price_level": 2,
+      "verified": true,
+      "whatsapp": "+2348000000016",
+      "rating": 4.5,
+      "rating_count": 221,
+      "hours": {
+        "open": "20:00",
+        "close": "04:00"
+      },
+      "video": "https://videos.pexels.com/video-files/31960896/13618436_540_960_60fps.mp4"
+    },
+    {
+      "slug": "ikoyi-jazz-room",
+      "name": "Ikoyi Jazz Room",
+      "category": "Nightlife",
+      "hood": "ikoyi",
+      "price_level": 3,
+      "verified": false,
+      "whatsapp": "+2348000000017",
+      "rating": 4.7,
+      "rating_count": 89,
+      "hours": {
+        "open": "19:00",
+        "close": "02:00"
+      },
+      "video": "https://videos.pexels.com/video-files/35555600/15064898_540_960_60fps.mp4"
+    },
+    {
+      "slug": "lekki-night-market",
+      "name": "Lekki Night Market",
+      "category": "Nightlife",
+      "hood": "lekki",
+      "price_level": 1,
+      "verified": false,
+      "whatsapp": "+2348000000018",
+      "rating": 4.4,
+      "rating_count": 132,
+      "hours": {
+        "open": "18:00",
+        "close": "02:00"
+      },
+      "video": "https://videos.pexels.com/video-files/41121931/17608189_540_960_30fps.mp4"
+    },
+    {
+      "slug": "adire-house",
+      "name": "Adire House",
+      "category": "Fashion",
+      "hood": "yaba",
+      "price_level": 2,
+      "verified": true,
+      "whatsapp": "+2348000000002",
+      "rating": 4.8,
+      "rating_count": 64,
+      "hours": {
+        "open": "09:00",
+        "close": "19:00"
+      }
+    },
+    {
+      "slug": "kinks-and-co",
+      "name": "Kinks & Co",
+      "category": "Beauty",
+      "hood": "ajah",
+      "price_level": 2,
+      "verified": false,
+      "whatsapp": "+2348000000003",
+      "rating": 4.5,
+      "rating_count": 77,
+      "hours": {
+        "open": "08:00",
+        "close": "21:00"
+      },
+      "video": "https://videos.pexels.com/video-files/7505763/7505763-sd_540_960_30fps.mp4"
+    },
+    {
+      "slug": "tee-cakes",
+      "name": "Tee Cakes",
+      "category": "Bakery",
+      "hood": "ikeja",
+      "price_level": 1,
+      "verified": false,
+      "whatsapp": "+2348000000005",
+      "rating": 4.6,
+      "rating_count": 58,
+      "hours": {
+        "open": "07:00",
+        "close": "18:00"
+      }
+    },
+    {
+      "slug": "fixit-phones",
+      "name": "FixIt Phones",
+      "category": "Repairs",
+      "hood": "yaba",
+      "price_level": 1,
+      "verified": true,
+      "whatsapp": "+2348000000006",
+      "rating": 4.4,
+      "rating_count": 112,
+      "hours": {
+        "open": "09:00",
+        "close": "20:00"
+      }
+    },
+    {
+      "slug": "island-brew",
+      "name": "Island Brew",
+      "category": "Cafe",
+      "hood": "ikoyi",
+      "price_level": 3,
+      "verified": true,
+      "whatsapp": "+2348000000007",
+      "rating": 4.5,
+      "rating_count": 140,
+      "hours": {
+        "open": "07:00",
+        "close": "22:00"
+      },
+      "video": "https://videos.pexels.com/video-files/12496790/12496790-sd_540_960_24fps.mp4"
+    },
+    {
+      "slug": "eko-fresh-mart",
+      "name": "Eko Fresh Mart",
+      "category": "Groceries",
+      "hood": "vi",
+      "price_level": 2,
+      "verified": false,
+      "whatsapp": "+2348000000008",
+      "rating": 4.2,
+      "rating_count": 45,
+      "hours": {
+        "open": "08:00",
+        "close": "21:00"
+      }
+    },
+    {
+      "slug": "festac-fades",
+      "name": "Festac Fades",
+      "category": "Barber",
+      "hood": "festac",
+      "price_level": 1,
+      "verified": false,
+      "whatsapp": "+2348000000009",
+      "rating": 4.6,
+      "rating_count": 83,
+      "hours": {
+        "open": "09:00",
+        "close": "20:00"
+      }
+    },
+    {
+      "slug": "lekki-fit-hub",
+      "name": "Lekki Fit Hub",
+      "category": "Fitness",
+      "hood": "lekki",
+      "price_level": 2,
+      "verified": true,
+      "whatsapp": "+2348000000010",
+      "rating": 4.7,
+      "rating_count": 52,
+      "hours": {
+        "open": "05:30",
+        "close": "21:00"
+      },
+      "video": "https://videos.pexels.com/video-files/5929364/5929364-sd_540_960_25fps.mp4"
+    }
   ],
   "posts": [
-    { "business": "mama-suya-spot", "type": "update", "hours_ago": 2, "tags": ["suya", "late-night"], "caption": "Fresh ram suya just came off the grill. Extra yaji on request. Pull up!" },
-    { "business": "kinks-and-co", "type": "deal", "hours_ago": 3, "expires_in_hours": 10, "tags": ["braids"], "caption": "20% off braids today only. Book before 9pm." },
-    { "business": "adire-house", "type": "new_item", "hours_ago": 5, "tags": ["adire", "made-in-lagos"], "caption": "New indigo adire shirts in every size. Hand-dyed in our Yaba workshop." },
-    { "business": "bukka-republic", "type": "update", "hours_ago": 6, "tags": ["amala"], "caption": "Amala, ewedu and gbegiri ready from 11am. Come early before the assorted finishes." },
-    { "business": "tee-cakes", "type": "new_item", "hours_ago": 9, "tags": ["puff-puff", "breakfast"], "caption": "Puff-puff by the dozen from 7am. Pre-order on WhatsApp for parties." },
-    { "business": "fixit-phones", "type": "deal", "hours_ago": 12, "expires_in_hours": 48, "tags": ["screen-repair"], "caption": "Screen replacement in 10 minutes. Free screen protector this week." },
-    { "business": "island-brew", "type": "event", "hours_ago": 20, "tags": ["live-music"], "caption": "Acoustic night this Friday from 7pm. Small plates and cold brew on the house for the first 20 guests." },
-    { "business": "eko-fresh-mart", "type": "update", "hours_ago": 26, "tags": ["groceries", "delivery"], "caption": "Fresh tomatoes, peppers and plantain in today. Same-day delivery across VI and Ikoyi." },
-    { "business": "festac-fades", "type": "update", "hours_ago": 30, "tags": ["barber"], "caption": "Walk-ins welcome till 8pm. Kids' cuts half price on Saturdays." },
-    { "business": "lekki-fit-hub", "type": "event", "hours_ago": 40, "tags": ["fitness", "community"], "caption": "Free beach bootcamp Saturday 7am at Elegushi. Bring water and a towel." }
+    {
+      "business": "rooftop-nine",
+      "type": "reel",
+      "hours_ago": 1,
+      "tags": [
+        "nightlife",
+        "rooftop"
+      ],
+      "caption": "Weekend on the roof. Sunset to sunrise with Afro-house on the decks."
+    },
+    {
+      "business": "mama-suya-spot",
+      "type": "reel",
+      "hours_ago": 2,
+      "tags": [
+        "suya",
+        "late-night"
+      ],
+      "caption": "How we spice 50kg of ram suya before the night rush."
+    },
+    {
+      "business": "ikoyi-jazz-room",
+      "type": "reel",
+      "hours_ago": 4,
+      "tags": [
+        "live-music",
+        "jazz"
+      ],
+      "caption": "Live highlife and jazz trio every Thursday. Here's a taste."
+    },
+    {
+      "business": "mama-suya-spot",
+      "type": "update",
+      "hours_ago": 2,
+      "tags": [
+        "suya",
+        "late-night"
+      ],
+      "caption": "Fresh ram suya just came off the grill. Extra yaji on request. Pull up!"
+    },
+    {
+      "business": "kinks-and-co",
+      "type": "deal",
+      "hours_ago": 3,
+      "expires_in_hours": 10,
+      "tags": [
+        "braids"
+      ],
+      "caption": "20% off braids today only. Book before 9pm."
+    },
+    {
+      "business": "pepper-and-palm",
+      "type": "new_item",
+      "hours_ago": 4,
+      "tags": [
+        "new-menu",
+        "seafood"
+      ],
+      "caption": "New on the menu: grilled croaker with plantain and pepper sauce."
+    },
+    {
+      "business": "adire-house",
+      "type": "new_item",
+      "hours_ago": 5,
+      "tags": [
+        "adire",
+        "made-in-lagos"
+      ],
+      "caption": "New indigo adire shirts in every size. Hand-dyed in our Yaba workshop."
+    },
+    {
+      "business": "bukka-republic",
+      "type": "update",
+      "hours_ago": 6,
+      "tags": [
+        "amala"
+      ],
+      "caption": "Amala, ewedu and gbegiri ready from 11am. Come early before the assorted finishes."
+    },
+    {
+      "business": "lekki-night-market",
+      "type": "update",
+      "hours_ago": 7,
+      "tags": [
+        "street-food",
+        "night-market"
+      ],
+      "caption": "Forty food stalls, live DJ and fairy lights. Open every night from 6pm."
+    },
+    {
+      "business": "tee-cakes",
+      "type": "new_item",
+      "hours_ago": 9,
+      "tags": [
+        "puff-puff",
+        "breakfast"
+      ],
+      "caption": "Puff-puff by the dozen from 7am. Pre-order on WhatsApp for parties."
+    },
+    {
+      "business": "fixit-phones",
+      "type": "deal",
+      "hours_ago": 12,
+      "expires_in_hours": 48,
+      "tags": [
+        "screen-repair"
+      ],
+      "caption": "Screen replacement in 10 minutes. Free screen protector this week."
+    },
+    {
+      "business": "jollof-junction",
+      "type": "deal",
+      "hours_ago": 14,
+      "expires_in_hours": 30,
+      "tags": [
+        "jollof",
+        "lunch"
+      ],
+      "caption": "Party jollof and chicken lunch pack, two for the price of one this week."
+    },
+    {
+      "business": "eko-fresh-mart",
+      "type": "update",
+      "hours_ago": 26,
+      "tags": [
+        "groceries",
+        "delivery"
+      ],
+      "caption": "Fresh tomatoes, peppers and plantain in today. Same-day delivery across VI and Ikoyi."
+    },
+    {
+      "business": "festac-fades",
+      "type": "update",
+      "hours_ago": 30,
+      "tags": [
+        "barber"
+      ],
+      "caption": "Walk-ins welcome till 8pm. Kids' cuts half price on Saturdays."
+    },
+    {
+      "business": "afrobeat-lounge",
+      "type": "event",
+      "hours_ago": 20,
+      "tags": [
+        "afrobeats",
+        "party"
+      ],
+      "caption": "Afrobeats night: three DJs, live percussion, no cover before 11pm.",
+      "starts_in_days": 1,
+      "starts_time": "22:00"
+    },
+    {
+      "business": "island-brew",
+      "type": "event",
+      "hours_ago": 20,
+      "tags": [
+        "live-music"
+      ],
+      "caption": "Acoustic night from 7pm. Cold brew on the house for the first 20 guests.",
+      "starts_in_days": 2,
+      "starts_time": "19:00"
+    },
+    {
+      "business": "lekki-fit-hub",
+      "type": "event",
+      "hours_ago": 40,
+      "tags": [
+        "fitness",
+        "community"
+      ],
+      "caption": "Free beach bootcamp at Elegushi. Bring water and a towel.",
+      "starts_in_days": 3,
+      "starts_time": "07:00"
+    },
+    {
+      "business": "rooftop-nine",
+      "type": "event",
+      "hours_ago": 10,
+      "tags": [
+        "sunset",
+        "rooftop"
+      ],
+      "caption": "Sunset sessions: small chops, cocktails and Afro-house till late.",
+      "starts_in_days": 4,
+      "starts_time": "17:00"
+    },
+    {
+      "business": "lekki-night-market",
+      "type": "event",
+      "hours_ago": 8,
+      "tags": [
+        "food-festival"
+      ],
+      "caption": "Suya and small chops festival: 15 grill masters, one night.",
+      "starts_in_days": 5,
+      "starts_time": "18:00"
+    }
   ]
 }

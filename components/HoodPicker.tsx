@@ -24,7 +24,7 @@ export function HoodPicker({ hoods, initial }: { hoods: Neighbourhood[]; initial
         aria-haspopup="dialog"
         aria-label={`Neighbourhood: ${current?.name ?? "choose"}. Change`}
         onClick={() => sheet.current?.showModal()}
-        className="flex min-h-11 flex-none items-center gap-1 rounded-full bg-ink pl-3.5 pr-2.5 text-[13px] font-bold text-yellow"
+        className="flex min-h-11 flex-none items-center gap-1 rounded-full bg-black/10 pl-3 pr-2 text-[13px] font-bold text-ink"
       >
         {current?.name ?? "Lagos"}
         <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

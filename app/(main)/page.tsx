@@ -1,33 +1,30 @@
 import { cacheLife } from "next/cache";
 import { AppHeader } from "@/components/AppHeader";
 import { HoodPicker } from "@/components/HoodPicker";
-import { PostCard } from "@/components/PostCard";
-import { StoriesRow } from "@/components/StoriesRow";
-import { getBusinesses, getLatestPosts, getNeighbourhoods } from "@/lib/data";
+import { Events } from "@/components/home/Events";
+import { HeroReels } from "@/components/home/HeroReels";
+import { NightSpots } from "@/components/home/NightSpots";
+import { TopRestaurants } from "@/components/home/TopRestaurants";
+import { WhatsNew } from "@/components/home/WhatsNew";
+import { getHomeSections, getNeighbourhoods } from "@/lib/data";
 
-// Phase 0 home: app shell with header, neighbourhood switcher, stories and the latest posts.
-// The full feed (tabs, reels strip, deals, reviews, paging) is Phase 2.
+// Home: video highlights, then What's new, Events, Top restaurants and Night spots.
 export default async function HomePage() {
   "use cache";
   cacheLife("minutes");
 
-  const [hoods, businesses, { posts, asOf }] = await Promise.all([
-    getNeighbourhoods(),
-    getBusinesses(),
-    getLatestPosts(10),
-  ]);
+  const [hoods, home] = await Promise.all([getNeighbourhoods(), getHomeSections()]);
 
   return (
     <>
       <AppHeader>
         <HoodPicker hoods={hoods} initial="lekki" />
       </AppHeader>
-      <StoriesRow businesses={businesses.slice(0, 8)} />
-      <div className="flex flex-col gap-2.5 py-2.5">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} now={asOf} />
-        ))}
-      </div>
+      <HeroReels reels={home.featured} />
+      <WhatsNew posts={home.whatsNew} now={home.asOf} />
+      <Events events={home.events} />
+      <TopRestaurants restaurants={home.topRestaurants} now={home.asOf} />
+      <NightSpots spots={home.nightSpots} now={home.asOf} />
     </>
   );
 }
